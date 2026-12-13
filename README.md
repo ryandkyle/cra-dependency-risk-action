@@ -99,3 +99,7 @@ npm run build   # writes dist/, which is committed because the runner runs dist/
 ```
 
 The action has no runtime dependencies. CI checks that `dist/` matches the source.
+
+## License
+
+MIT. The Actor it runs on Apify is a paid service with its own terms.

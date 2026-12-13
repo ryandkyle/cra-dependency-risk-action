@@ -1,10 +1,10 @@
 {
   "name": "cra-dependency-risk-action",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "GitHub Action that runs the EU CRA Dependency Risk Report on Apify for an SBOM or a list of package URLs.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
