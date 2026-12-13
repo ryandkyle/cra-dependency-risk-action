@@ -27,7 +27,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api repos/${{ github.repository }}/dependency-graph/sbom --jq .sbom > sbom.json
-      - uses: ryandkyle/cra-dependency-risk-action@v1
+      - uses: ryandkyle/cra-dependency-risk-action@v1.0.0
         with:
           apify-token: ${{ secrets.APIFY_TOKEN }}
           sbom: sbom.json
@@ -72,7 +72,7 @@ Give at least one of `sbom` and `packages`.
 Example: post the counts somewhere else in a later step.
 
 ```yaml
-      - uses: ryandkyle/cra-dependency-risk-action@v1
+      - uses: ryandkyle/cra-dependency-risk-action@v1.0.0
         id: risk
         with:
           apify-token: ${{ secrets.APIFY_TOKEN }}
