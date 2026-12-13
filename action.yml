@@ -1,0 +1,79 @@
+name: EU CRA Dependency Risk Report
+description: Check an SBOM for exploited vulnerabilities, end of life, deprecation and license risk, for EU CRA readiness.
+author: signal-nine
+branding:
+  icon: shield
+  color: blue
+inputs:
+  apify-token:
+    description: Apify API token, stored as a repository secret. Each checked package is charged to this Apify account at the Actor's Store price.
+    required: true
+  sbom:
+    description: Path to a CycloneDX or SPDX 2.x JSON SBOM. Every component with a package URL (purl) is checked.
+    required: false
+  packages:
+    description: Package URLs with versions, one per line or comma separated, such as pkg:npm/lodash@4.17.20. Checked together with the SBOM.
+    required: false
+  fail-threshold:
+    description: Fail the step when any package reaches this risk level. One of critical, high, medium, low or none.
+    required: false
+    default: high
+  watch-key:
+    description: Turns on watch mode. Each run is compared with the last run under the same name, and the summary lists what changed.
+    required: false
+  fail-on-alerts:
+    description: Watch mode only. Fail the step when something new needs attention, such as a new high or critical vulnerability or a package reaching end of life.
+    required: false
+    default: 'false'
+  check-exploitation:
+    description: Add the CISA Known Exploited Vulnerabilities list and FIRST EPSS scores.
+    required: false
+    default: 'true'
+  check-project-health:
+    description: Add license, deprecation and OpenSSF Scorecard data from deps.dev.
+    required: false
+    default: 'true'
+  check-end-of-life:
+    description: Mark runtimes and frameworks past end of life, using endoflife.date.
+    required: false
+    default: 'true'
+  max-packages:
+    description: Most packages to check in one run.
+    required: false
+    default: '500'
+  max-charge-usd:
+    description: Most this run may charge to the Apify account, in US dollars. The run stops checking packages at this cap.
+    required: false
+    default: '5'
+  timeout-minutes:
+    description: How long to wait for the report.
+    required: false
+    default: '15'
+  actor:
+    description: The Apify Actor to run. Change it only to run your own copy.
+    required: false
+    default: signal-nine/cra-dependency-risk
+outputs:
+  passed:
+    description: true when no package reached the fail threshold.
+  packages-reported:
+    description: Number of packages in the report.
+  critical-count:
+    description: Packages at critical risk.
+  high-count:
+    description: Packages at high risk.
+  medium-count:
+    description: Packages at medium risk.
+  low-count:
+    description: Packages at low risk.
+  known-exploited-count:
+    description: Packages with a vulnerability on the CISA Known Exploited Vulnerabilities list.
+  watch-status:
+    description: Watch mode only. first_run, alerts, changes or no_changes.
+  alert-count:
+    description: Watch mode only. Changes that need attention.
+  run-url:
+    description: Link to the full results on Apify.
+runs:
+  using: node24
+  main: dist/index.js
